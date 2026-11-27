@@ -1,23 +1,24 @@
-add_executable(FobosFramework)
-target_include_directories(FobosFramework PRIVATE
+add_executable(MelFramework)
+target_include_directories(MelFramework PRIVATE
     ${SOURCES}
     ${INCLUDES}
 )
 
-target_link_libraries(FobosFramework PRIVATE
+target_link_libraries(MelFramework PRIVATE
     Luau.Ast
     Luau.Compiler
     Luau.VM
     Luau.Common
+    Luau.Require
 )
 
-set_target_properties(FobosFramework PROPERTIES OUTPUT_NAME fobos)
-target_sources(FobosFramework PRIVATE
+set_target_properties(MelFramework PROPERTIES OUTPUT_NAME mel)
+target_sources(MelFramework PRIVATE
     main.cpp
-    mod/_RUNTIME.cpp
-    mod/_LUAU.cpp
-    mod/signal/lsignallib.cpp
-    mod/file/lfilelib.cpp
-    # mod/ltasklib.cpp
-    # mod/audio/laudiolib.cpp
+    _RUNTIME.cpp
+    _LUAU.cpp
+    file/lfilelib.cpp
+    # signal/lsignallib.cpp
+    # ltasklib.cpp
+    # audio/laudiolib.cpp
 )

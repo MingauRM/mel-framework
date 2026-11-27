@@ -3,13 +3,9 @@
         {
             "name": "Win32",
             "includePath": [
-                "${workspaceFolder}/extern/luau/Ast/",
-                "${workspaceFolder}/extern/luau/Compiler/",
-                "${workspaceFolder}/extern/luau/VM/",
-                "${workspaceFolder}/extern/luau/Common/",
-                "${workspaceFolder}/extern/luau/",
                 "${workspaceFolder}/include/**",
-                "${workspaceFolder}/extern/**"
+                "${workspaceFolder}/extern/**",
+                "${workspaceFolder}/src/**"
             ],
             "compilerPath": "C:/msys64/mingw64/bin/g++.exe",
             "cStandard": "c17",

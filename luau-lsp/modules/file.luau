@@ -12,8 +12,11 @@ export type filelib = {
 	childrenof: (dir: string) -> { string },
 	descendantsof: (dir: string) -> { string },
 
-	writeto: (file: string, data: string | buffer) -> (),
-	readfrom: (file: string) -> buffer,
+	write: ((file: string, data: string) -> ()) & ((file: string, data: buffer) -> ()),
+	read: (file: string) -> buffer,
+
+	newdir: (path: string) -> (),
+	newfile: (path: string) -> (),
 
 	copy: (from: string, to: string) -> (),
 	move: (from: string, to: string) -> (),

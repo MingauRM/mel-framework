@@ -5,5 +5,6 @@
         "_LUAU": "luau-lsp/definitions/_LUAU.d.luau",
         "math": "luau-lsp/definitions/math.d.luau"
     },
-    "luau-lsp.types.documentationFiles": []
+    "luau-lsp.types.documentationFiles": [],
+    "C_Cpp.errorSquiggles": "disabled"
 }

@@ -1,5 +1,11 @@
+#include <filesystem>
+#include <fstream>
+#include <ios>
+
+#include <iostream>
+
 #include "engine.hpp"
-const Engine& engine = Engine::GetInstance();
+Engine& engine = Engine::GetInstance();
 
 std::string getFileContent(std::filesystem::path scriptPath)
 {
@@ -26,7 +32,7 @@ std::string compile(std::filesystem::path scriptPath)
     options.typeInfoLevel = 1;
 
     std::string bytecode = engine.CompileScript(scriptPath.generic_string(), options);
-    GAME_ROOT = scriptPath.parent_path();
+    engine.SetGameRoot(scriptPath.parent_path());
 
     return bytecode;
 }
