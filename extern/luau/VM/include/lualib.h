@@ -155,9 +155,6 @@ LUALIB_API int luaopen_RUNTIME(lua_State* L);
 #define LUA_LUAUDATANAME "_LUAU"
 LUALIB_API int luaopen_LUAU(lua_State* L);
 
-#define LUA_FILELIBNAME "file"
-LUALIB_API int luaopen_file(lua_State* L);
-
 // open all builtin libraries
 LUALIB_API void luaL_openlibs(lua_State* L);
 

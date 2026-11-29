@@ -9,7 +9,8 @@ target_link_libraries(MelFramework PRIVATE
     Luau.Compiler
     Luau.VM
     Luau.Common
-    Luau.Require
+
+    # interpreter
 )
 
 set_target_properties(MelFramework PROPERTIES OUTPUT_NAME mel)
@@ -17,7 +18,8 @@ target_sources(MelFramework PRIVATE
     main.cpp
     _RUNTIME.cpp
     _LUAU.cpp
-    file/lfilelib.cpp
+    
+    # file/lfilelib.cpp
     # signal/lsignallib.cpp
     # ltasklib.cpp
     # audio/laudiolib.cpp

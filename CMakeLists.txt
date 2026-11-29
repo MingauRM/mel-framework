@@ -9,6 +9,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib_archive)
 
 set(LUAU_SOURCE ${CMAKE_SOURCE_DIR}/extern/luau)
+set(WASM_SOURCE ${CMAKE_SOURCE_DIR}/extern/wasm/interpreter)
 option(LUAU_BUILD_CLI "Build CLI" OFF)
 option(LUAU_BUILD_TESTS "Build tests" OFF)
 
@@ -16,4 +17,5 @@ set(SOURCES ${CMAKE_SOURCE_DIR}/src)
 set(INCLUDES ${CMAKE_SOURCE_DIR}/include)
 
 add_subdirectory(${LUAU_SOURCE})
+# add_subdirectory(${WASM_SOURCE})
 add_subdirectory(${SOURCES})

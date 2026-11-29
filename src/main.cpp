@@ -4,8 +4,8 @@
 
 #include <iostream>
 
-#include "engine.hpp"
-Engine& engine = Engine::GetInstance();
+#include "Engine/LuauEngine.hpp"
+// #include "Engine/WASMEngine.hpp"
 
 std::string getFileContent(std::filesystem::path scriptPath)
 {
@@ -31,63 +31,102 @@ std::string compile(std::filesystem::path scriptPath)
     options.optimizationLevel = 2;
     options.typeInfoLevel = 1;
 
-    std::string bytecode = engine.CompileScript(scriptPath.generic_string(), options);
-    engine.SetGameRoot(scriptPath.parent_path());
+    std::string bytecode = LuauEngine::GetInstance().CompileScript(scriptPath.generic_string(), options);
 
     return bytecode;
 }
 
-int outputBytecode(std::filesystem::path outputPath, std::string bytecode)
+void help()
 {
-    std::ofstream file(outputPath, std::ios::out | std::ios::binary);
-    if (!file.is_open())
-    {
-        std::cerr << "Could not open output file file: " << outputPath << "\n";
-        return 1;
-    }
-
-    file << bytecode;
-    
-    file.close();
-    return 0;
+    std::cout << std::endl;
+    std::cout << "mel run <directory/mpa_file?>    -> Runs a Mel project archive/Project directory. If no project is specified, uses the current directory." << std::endl;
+    std::cout << "mel export <project_directory?>  -> Exports a project directory to a Mel project archive. If no directory is specified, uses the current directory." << std::endl;
+    std::cout << "mel init <directory?>            -> Sets up a basic Mel project structure." << std::endl;
+    std::cout << std::endl;
 }
 
 int main(int argc, char* argv[])
 {
-    std::string arg1 = argv[1];
-    std::string arg2 = argv[2];
-
     if (!argv[1])
     {
-        std::cerr << "Expected an argument.\n";
-        return 1;
-    }
-
-    if (arg1 == "run")
-    {
-        if (std::filesystem::path(arg2).has_extension())
-        {
-            std::string bytecode = compile(arg2);
-            return engine.ExecuteBytecode(arg2, bytecode);;
-        }
-        else
-        {
-            std::string bytecode = getFileContent(arg2);
-            return engine.ExecuteBytecode(arg2, bytecode);;
-        }
-    }
-    else if (arg1 == "setup")
-    {
-        std::cout << "Setup command not implemented yet.\n";
-    }
-    else if (arg1 == "compile")
-    {
-        std::string bytecode = compile(arg2);
-        std::filesystem::path scriptNoExtension = std::filesystem::path(arg2).replace_extension("");
-
-        outputBytecode(scriptNoExtension, bytecode);
-
+        help();
         return 0;
+    }
+
+    std::filesystem::path currentDir = std::filesystem::current_path();
+
+    if (std::string(argv[1]) == "help")
+    {
+        help();
+        return 0;
+    }
+
+    std::filesystem::path targetDir = argv[2];
+
+    if (std::string(argv[1]) == "init")
+    {
+        std::filesystem::path target = argv[2] ? targetDir : currentDir;
+        if (!std::filesystem::exists(target))
+        {
+            std::filesystem::create_directory(target);
+        }
+
+        if (!std::filesystem::is_directory(target))
+        {
+            std::cerr << "Expected target path to point to a directory." << std::endl;
+            return 1;
+        }
+
+        if (!std::filesystem::is_empty(target))
+        {
+            std::cerr << "Expected target path to point to an empty directory." << std::endl;
+            return 1;
+        }
+
+        std::ofstream melToml(target / "mel.toml");
+        if (!melToml.is_open())
+        {
+            std::cerr << "Failed to open mel.toml file." << std::endl;
+            return 1;
+        }
+
+        melToml << "project = \"Project Name\""  << "\n";
+        melToml << "authors = [\"Author 1 Name\", \"Author 2 Name\"]" << "\n";
+        melToml << "entry_point = \"src/init.luau\"" << "\n";
+        melToml << "target_compile_scripts = [\"src/*.luau\"]" << "\n";
+        melToml << "target_exclude_files = []" << "\n";
+
+        melToml.close();
+
+        std::error_code ec;
+        std::filesystem::create_directory(target / "src", ec);
+        if (ec)
+        {
+            std::cerr << "Caught error code from directory creation: " << ec << std::endl;
+            return 1;
+        }
+
+        std::ofstream initLuau(target / "src" / "init.luau");
+        if (!initLuau.is_open())
+        {
+            std::cerr << "Failed to open init.luau file." << std::endl;
+            return 1;
+        }
+
+        initLuau << "-- Write your code here!" << "\n";
+        initLuau << "print(\"Hello, World!\")" << "\n";
+
+        initLuau.close();
+    }
+
+    if (std::string(argv[1]) == "run")
+    {
+
+    }
+
+    if (std::string(argv[1]) == "export")
+    {
+
     }
 
     return 0;
